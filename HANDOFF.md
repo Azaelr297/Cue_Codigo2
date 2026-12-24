@@ -18,7 +18,7 @@ La revisión estática formal del Revisor está pendiente; Orquestador la asigna
 ## Estado de GitHub
 
 - Repositorio público: `https://github.com/Azaelr297/Cue_Codigo2`.
-- Rama publicada: `feature/tareas-mini`.
-- Base `main`: commit de inicialización vacío `030ee3d41191edfcbf323a6e8de9e81f695d0da6`; el código del MVP permanece en la rama feature.
+- `main` ahora contiene solo el README mínimo aprobado, en el commit `30c7764507490661ea3c9d88cda6c5271d070561`.
+- La rama publicada `feature/tareas-mini` está sincronizada sobre ese commit; el código del MVP queda en la rama feature.
 - PR **#1 — OPEN, DRAFT, no fusionado**; base `main`, head `feature/tareas-mini`: https://github.com/Azaelr297/Cue_Codigo2/pull/1.
 - No se ha asignado Revisor desde este subtask; Orquestador asignará la revisión formal.

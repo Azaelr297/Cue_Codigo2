@@ -19,7 +19,7 @@ Se añadió `.github/workflows/ci.yml` en esta rama. Configura `pull_request` di
 
 ## Revisión y verificación
 
-La revisión estática formal del Revisor sigue pendiente; Orquestador la asignará al nuevo diff. El Verificador reportó previamente pytest 3/3 y smoke base/ampliado pasados. En este cambio no se ejecutan pytest ni smoke localmente y el Verificador no fue despachado. Tras publicar, registrar el estado del run automático de Actions si se dispara. No fusionar.
+La revisión estática formal del Revisor sigue pendiente; Orquestador la asignará al nuevo diff. El Verificador reportó previamente pytest 3/3 y smoke base/ampliado pasados. En este cambio no se ejecutaron pytest ni smoke localmente y el Verificador no fue despachado. Actions se disparó para el PR draft, pero el job terminó en `failure` antes de iniciar pasos; pytest no se ejecutó. El check no constituye un resultado de la suite. No fusionar.
 
 ## Estado de GitHub
 

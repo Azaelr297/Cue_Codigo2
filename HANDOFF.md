@@ -2,7 +2,7 @@
 
 ## Alcance de esta entrega
 
-Versión mínima con almacenamiento solo en memoria. Expone `GET /health`, `GET /tareas` y `POST /tareas`; incluye exactamente tres pruebas: salud, lista vacía y alta seguida de listado. No incluye base de datos, edición, borrado ni filtros.
+Versión mínima con almacenamiento solo en memoria. Expone `GET /health`, `GET /tareas` y `POST /tareas`; incluye exactamente tres pruebas: salud, lista vacía y alta seguida de listado. No se modificó código funcional.
 
 ## Contrato API
 
@@ -11,14 +11,25 @@ Versión mínima con almacenamiento solo en memoria. Expone `GET /health`, `GET 
 - `POST /tareas` con `{"titulo":"..."}` → HTTP 201 con `{id, titulo}`; títulos vacíos o campos extra → HTTP 422.
 - Reiniciar el proceso vacía los datos, porque no hay persistencia.
 
+## Diagnóstico y corrección de CI
+
+Antes de este cambio, GitHub reportaba `total_count: 0` workflows, ninguna ejecución para `feature/tareas-mini` y ningún check en el PR #1; tampoco había archivos locales en `.github/workflows/`. La causa fue la ausencia de configuración de Actions, no un fallo de pytest.
+
+Se añadió `.github/workflows/ci.yml` en esta rama. Configura `pull_request` dirigido a `main` (incluidos PR en borrador) y `push` a `main`; instala `requirements.txt`, ejecuta `python -m compileall -q app` y la suite con `python -m pytest -q` en Python 3.12. Smoke no forma parte del workflow.
+
 ## Revisión y verificación
 
-La revisión estática formal del Revisor está pendiente; Orquestador la asignará. La revisión auxiliar anterior no es una aprobación formal. Pytest y smoke siguen suspendidos, no se han ejecutado y el Verificador no ha sido despachado. No fusionar.
+La revisión estática formal del Revisor sigue pendiente; Orquestador la asignará al nuevo diff. El Verificador reportó previamente pytest 3/3 y smoke base/ampliado pasados. En este cambio no se ejecutan pytest ni smoke localmente y el Verificador no fue despachado. Tras publicar, registrar el estado del run automático de Actions si se dispara. No fusionar.
 
 ## Estado de GitHub
 
 - Repositorio público: `https://github.com/Azaelr297/Cue_Codigo2`.
-- `main` ahora contiene solo el README mínimo aprobado, en el commit `30c7764507490661ea3c9d88cda6c5271d070561`.
-- La rama publicada `feature/tareas-mini` está sincronizada sobre ese commit; el código del MVP queda en la rama feature.
-- PR **#1 — OPEN, DRAFT, no fusionado**; base `main`, head `feature/tareas-mini`: https://github.com/Azaelr297/Cue_Codigo2/pull/1.
-- No se ha asignado Revisor desde este subtask; Orquestador asignará la revisión formal.
+- `main` contiene el README mínimo aprobado en `30c7764507490661ea3c9d88cda6c5271d070561`.
+- PR **#1 — OPEN, DRAFT, no fusionado**, base `main`, head `feature/tareas-mini`: https://github.com/Azaelr297/Cue_Codigo2/pull/1.
+
+## Fuentes
+
+- GitHub Actions API de workflows: https://api.github.com/repos/Azaelr297/Cue_Codigo2/actions/workflows
+- GitHub Actions API de ejecuciones: https://api.github.com/repos/Azaelr297/Cue_Codigo2/actions/runs
+- Guía oficial de diagnóstico de triggers: https://docs.github.com/en/actions/how-tos/troubleshoot-workflows
+- Eventos oficiales que disparan workflows: https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows

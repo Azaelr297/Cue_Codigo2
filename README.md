@@ -18,6 +18,10 @@ uvicorn app.main:app --reload
 
 Con la API corriendo localmente, desde otra terminal ejecuta `./scripts/smoke.sh`. El smoke verifica salud, alta HTTP 201 y que la tarea nueva aparezca en el listado. Como el almacenamiento es temporal y en memoria, reiniciar el servidor elimina esos datos.
 
+## Integración continua
+
+`.github/workflows/ci.yml` instala `requirements.txt` y ejecuta `python -m compileall -q app` y `python -m pytest -q` en pull requests dirigidos a `main`, incluidos los PR en borrador, y en cambios a `main`. El smoke no forma parte del CI.
+
 ## API
 
 - `GET /health` confirma que la API está activa.

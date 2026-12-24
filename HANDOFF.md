@@ -11,13 +11,14 @@ Versión mínima con almacenamiento solo en memoria. Expone `GET /health`, `GET 
 - `POST /tareas` con `{"titulo":"..."}` → HTTP 201 con `{id, titulo}`; títulos vacíos o campos extra → HTTP 422.
 - Reiniciar el proceso vacía los datos, porque no hay persistencia.
 
-## Revisión y pruebas
+## Revisión y verificación
 
-La revisión estática auxiliar anterior no equivale al dictamen formal del Revisor. La revisión formal está pendiente; Orquestador la asignará. No se ejecutaron pytest ni smoke y no se despachó al Verificador. Esperar la instrucción formal antes de ejecutar cualquiera de esas verificaciones.
+La revisión estática formal del Revisor está pendiente; Orquestador la asignará. La revisión auxiliar anterior no es una aprobación formal. Pytest y smoke siguen suspendidos, no se han ejecutado y el Verificador no ha sido despachado. No fusionar.
 
-## Estado de GitHub y PR
+## Estado de GitHub
 
-- Repositorio: `https://github.com/Azaelr297/Cue_Codigo2` (público).
-- PR: ninguno creado; la API de GitHub devolvió `[]` para PRs en cualquier estado. Lista: `https://github.com/Azaelr297/Cue_Codigo2/pulls`.
-- La metadata del remoto indica `size: 0` y rama predeterminada configurada `main`; no hay commits publicados.
-- La rama local `feature/tareas-mini` tiene el commit `65a313578543e72a41a8a25769a76e833ad8f2e0` (`feat: minimal in-memory task API`). No se publicó la rama ni se abrió un PR.
+- Repositorio público: `https://github.com/Azaelr297/Cue_Codigo2`.
+- Rama publicada: `feature/tareas-mini`.
+- Base `main`: commit de inicialización vacío `030ee3d41191edfcbf323a6e8de9e81f695d0da6`; el código del MVP permanece en la rama feature.
+- PR **#1 — OPEN, DRAFT, no fusionado**; base `main`, head `feature/tareas-mini`: https://github.com/Azaelr297/Cue_Codigo2/pull/1.
+- No se ha asignado Revisor desde este subtask; Orquestador asignará la revisión formal.
